@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razorpay Payment</title>
+</head>
+<body>
+<h2>Order Summary</h2>
+<p>Amount: ₹510.00</p>
+<button id="payNowButton">Pay Now</button>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+        var options = {
+            "key": "rzp_test_tQI7Og3LhVZJGa",
+            "amount": 50,
+            "currency": "INR",
+            "name": "Rajat Kumar Sen",
+            "description": "Test Payment",
+            "image": "",
+            "order_id": "order_NfRJAipcPHGcKy", // Replace with your actual order ID
+            "handler": function (response) {
+                // Handle the success callback (you may want to update your server with the payment details)
+                console.log(response);
+            },
+            "prefill": {
+                "name": "Rajat Kumar Sen",
+                "email": "rajatsen814@gmail.com",
+                "contact": "7978270552"
+            },
+            "notes": {
+                "notes_key_1": "Tea, Earl Grey, Hot"
+            },
+            "theme": {
+                "color": "#3399cc"
+            }
+        };
+        var rzp = new Razorpay(options);
+        document.getElementById('payNowButton').addEventListener('click', function () {
+            rzp.open();
+        });
+    </script>
+</body>
+</html>
